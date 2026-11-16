@@ -14,6 +14,15 @@ public class BossController : EnemyController
     
     [SerializeField]
     private bool rolling;
+
+    [SerializeField]
+    private Transform pointToMove;
+    
+    [SerializeField]
+    private Transform [] spikesSpawnPoints;
+    
+    [SerializeField]
+    private GameObject spikePrefab;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,7 +32,7 @@ public class BossController : EnemyController
         player = GameObject.Find("Prota").transform;
         
         //Es para debug//
-        ChangeState(BossStates.Roll);
+        ChangeState(BossStates.Moving);
     }
 
     // Update is called once per frame
@@ -34,17 +43,7 @@ public class BossController : EnemyController
 
     void ChangeState(BossStates newState)
     {
-        //Mirar si el Player esta a la izquierda o a la derecha
-        if (player.position.x > transform.position.x)
-        {
-            //Player esta a la derecha
-            
-        }
-        else
-        {
-            //Player esta a la izquierda
-            
-        }
+        LookTo(player);
         
         bossState = newState;
         switch (bossState)
@@ -82,13 +81,13 @@ public class BossController : EnemyController
             case BossStates.Moving:
             {
                 Debug.Log("Moving");
-                
+                StartCoroutine(Moving());
                 break;
             }
             case BossStates.SpikeAttack:
             {
                 Debug.Log("SpikeAttack");
-                
+                StartCoroutine(SpikeAttack());
                 break;
             }
         }
@@ -99,6 +98,31 @@ public class BossController : EnemyController
         yield return new WaitForSeconds(1f);
         int azar = Random.Range(1,6);
         ChangeState((BossStates) azar);
+    }
+
+    IEnumerator Moving()
+    {
+        LookTo(pointToMove);
+        
+        animator.SetBool("Walk", true);
+        bool walking = true;
+
+        while (walking)
+        {
+            rb.linearVelocity = transform.right * -speed;
+
+            if (transform.position.x < pointToMove.position.x + distanceToAttack &&
+                transform.position.x > pointToMove.position.x - distanceToAttack)
+            {
+                rb.linearVelocity = Vector2.zero;
+                animator.SetBool("Walk", false);
+                walking = false;
+            }
+            
+            yield return null;
+        }
+        
+        ChangeState(BossStates.Waiting);
     }
     
     IEnumerator Roll()
@@ -119,6 +143,36 @@ public class BossController : EnemyController
         yield return new WaitForSeconds(2f);
         
         ChangeState(BossStates.Waiting);
+    }
+
+    IEnumerator SpikeAttack()
+    {
+        animator.SetBool("Spikes", true);
+        yield return null;
+    }
+
+    public void ThrowSpikes()
+    {
+        for (int i = 0; i < spikesSpawnPoints.Length; i++)
+        {
+            GameObject tempSpike = Instantiate(spikePrefab, spikesSpawnPoints[i].position, spikesSpawnPoints[i].rotation);
+            
+        }
+    }
+
+    void LookTo(Transform toLook)
+    {
+        //Mirar si el Player esta a la izquierda o a la derecha
+        if (toLook.position.x < transform.position.x)
+        {
+            //Player esta a la derecha
+            transform.eulerAngles = Vector3.zero;
+        }
+        else
+        {
+            //Player esta a la izquierda
+            transform.eulerAngles = new Vector3(0,180,0);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D other)
