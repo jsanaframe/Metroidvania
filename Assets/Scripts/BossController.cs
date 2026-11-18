@@ -24,6 +24,15 @@ public class BossController : EnemyController
     [SerializeField]
     private GameObject spikePrefab;
     
+    [SerializeField]
+    private Transform rocasSpawnMin, rocasSpawnMax;
+    
+    [SerializeField]
+    private GameObject [] rocasPrefab;
+
+    [SerializeField]
+    private float rocaSpawnRate;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,7 +41,7 @@ public class BossController : EnemyController
         player = GameObject.Find("Prota").transform;
         
         //Es para debug//
-        ChangeState(BossStates.Moving);
+        ChangeState(BossStates.Roar);
     }
 
     // Update is called once per frame
@@ -63,7 +72,7 @@ public class BossController : EnemyController
             case BossStates.Roar:
             {
                 Debug.Log("Roar");
-                
+                StartCoroutine(Roar());
                 break;
             }
             case BossStates.Roll:
@@ -145,10 +154,48 @@ public class BossController : EnemyController
         ChangeState(BossStates.Waiting);
     }
 
+    IEnumerator Roar()
+    {
+        animator.SetBool("Roar", true);
+        yield return new WaitForSeconds(0.5f);
+        
+        //Que tiemble la pantalla
+        Camera.main.GetComponent<CameraController>().StartShake(3f);
+        
+        //Que empiezen a caer cosas del techo
+        yield return StartCoroutine(RocksFalling()); //Esperara a que acabe esta Corutina para continuar
+        
+        animator.SetBool("Roar", false);
+        yield return new WaitForSeconds(0.55f);
+        ChangeState(BossStates.Waiting);
+        
+    }
+
+    IEnumerator RocksFalling()
+    {
+        float timePass = 0;
+        while (timePass < 3f)
+        {
+            int rocaAzar = Random.Range(0, rocasPrefab.Length);
+            Vector2 randomPos = new Vector2(Random.Range(rocasSpawnMin.position.x, rocasSpawnMax.position.x), rocasSpawnMin.position.y);
+            Quaternion randomRot = Quaternion.Euler(0, 0, Random.Range(0, 360));
+
+            GameObject rocaClone = Instantiate(rocasPrefab[rocaAzar], randomPos, randomRot);
+
+            rocaClone.GetComponent<ConstantForce2D>().torque = Random.Range(175f, 225f);
+            
+            timePass += rocaSpawnRate;
+            yield return new WaitForSeconds(rocaSpawnRate);
+        }
+    }
+
     IEnumerator SpikeAttack()
     {
         animator.SetBool("Spikes", true);
-        yield return null;
+        yield return new WaitForSeconds(3f);
+        animator.SetBool("Spikes", false);
+        yield return new WaitForSeconds(0.83f);
+        ChangeState(BossStates.Waiting);
     }
 
     public void ThrowSpikes()

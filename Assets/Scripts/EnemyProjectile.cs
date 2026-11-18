@@ -24,7 +24,7 @@ public class EnemyProjectile : MonoBehaviour
             //Hace daño al Player
             collision.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
         }
-        
+        //Debug.Log(collision.gameObject.name + " " + gameObject.name);
         Destroy(gameObject);
     }
 }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7715016185596564803}
   - component: {fileID: -181180864969891100}
   - component: {fileID: 8432590255006289521}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: m7Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,6 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossSpike
   speed: 10
   rb: {fileID: 0}
+  damage: 0
 --- !u!70 &-181180864969891100
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
