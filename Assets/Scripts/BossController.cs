@@ -8,30 +8,48 @@ public class BossController : EnemyController
     
     [SerializeField]
     private BossStates bossState;
-
+    
+    [SerializeField]
+    private bool atacking = false;
+    
+    [Header("Rolling Attack")]
     [SerializeField]
     private float rollSpeed;
-    
     [SerializeField]
     private bool rolling;
 
+    [Header("Movement")]
     [SerializeField]
     private Transform pointToMove;
     
+    [Header("Spikes Attack")]
     [SerializeField]
     private Transform [] spikesSpawnPoints;
-    
     [SerializeField]
     private GameObject spikePrefab;
-    
+
+    [Header("Roar Attack")]
     [SerializeField]
-    private Transform rocasSpawnMin, rocasSpawnMax;
-    
+    private Transform rocasSpawnMin;
+    [SerializeField]
+    private Transform rocasSpawnMax;
     [SerializeField]
     private GameObject [] rocasPrefab;
-
     [SerializeField]
     private float rocaSpawnRate;
+    
+    [Header("Jump")]
+    [SerializeField]
+    private float jumpHeight;
+    [SerializeField]
+    private float jumpSpeed;
+    [SerializeField]
+    private float minX, maxX;
+    [SerializeField]
+    private Animator[] lanzasBoss2, lanzasBoss3;
+    [SerializeField]
+    private Animator lanzasBoss1, lanzasBoss4;
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,7 +59,7 @@ public class BossController : EnemyController
         player = GameObject.Find("Prota").transform;
         
         //Es para debug//
-        ChangeState(BossStates.Roar);
+        ChangeState(BossStates.Waiting);
     }
 
     // Update is called once per frame
@@ -66,7 +84,7 @@ public class BossController : EnemyController
             case BossStates.Death:
             {
                 Debug.Log("Death");
-                
+                Death();
                 break;
             }
             case BossStates.Roar:
@@ -84,7 +102,7 @@ public class BossController : EnemyController
             case BossStates.Jump:
             {
                 Debug.Log("Jump");
-                
+                StartCoroutine(Jump());
                 break;
             }
             case BossStates.Moving:
@@ -104,9 +122,13 @@ public class BossController : EnemyController
 
     IEnumerator Waiting()
     {
+        atacking = false;
         yield return new WaitForSeconds(1f);
         int azar = Random.Range(1,6);
         ChangeState((BossStates) azar);
+        
+        //Para TESTEO
+        //ChangeState(BossStates.Jump);
     }
 
     IEnumerator Moving()
@@ -136,13 +158,14 @@ public class BossController : EnemyController
     
     IEnumerator Roll()
     {
+        atacking = true;
         animator.SetBool("Roll", true);
         yield return new WaitForSeconds(1.292f);
         rolling = true;
 
         while (rolling)
         {
-            rb.linearVelocity = transform.right * rollSpeed;
+            rb.linearVelocity = transform.right * -rollSpeed;
             yield return null;
         }
         
@@ -189,6 +212,54 @@ public class BossController : EnemyController
         }
     }
 
+    IEnumerator Jump()
+    {
+        atacking = true;
+        Vector3 initialPos = transform.position;
+        float finishPosX = Mathf.Clamp(player.position.x, minX, maxX);
+        Debug.Log(finishPosX);
+        float t = 0;
+        animator.SetBool("Jump", true);
+        yield return new WaitForSeconds(0.7f);
+        
+        //Parabola
+        while (t < 1)
+        {
+            t += Time.deltaTime * jumpSpeed;
+            float x = Mathf.Lerp(initialPos.x, finishPosX, t);
+            float tY = 4f * t * (1f - t);
+            float y = Mathf.Lerp(initialPos.y, jumpHeight, tY);
+            transform.position = new Vector3(x, y, transform.position.z);
+            yield return null;
+        }
+        
+        
+        
+        /*//Subida
+        while (t < 1)
+        {
+            t += Time.deltaTime * jumpSpeed;
+            float x = Mathf.Lerp(initialPos.x, middlePointX, t);
+            float y = Mathf.Lerp(transform.position.y, jumpHeight, t*jumpSpeedModifier);
+            transform.position = new Vector3(x, y, transform.position.z);
+            yield return null;
+        }
+        
+        //Bajada
+        while (t > 0)
+        {
+            t -= Time.deltaTime * jumpSpeed;
+            float x = Mathf.Lerp(finishPos.x, middlePointX, t);
+            float y = Mathf.Lerp(finishPos.y, transform.position.y, 1 - (t*jumpSpeedModifier));
+            transform.position = new Vector3(x, y, transform.position.z);
+            yield return null;
+        }*/
+        
+        animator.SetBool("Jump", false);
+        yield return new WaitForSeconds(0.58f);
+        ChangeState(BossStates.Waiting);
+    }
+
     IEnumerator SpikeAttack()
     {
         animator.SetBool("Spikes", true);
@@ -229,6 +300,32 @@ public class BossController : EnemyController
             Vector2 normal = other.contacts[0].normal;
         
             rolling = false;
+        }
+        
+        if (other.gameObject.tag == "Player" && atacking == true)
+        {
+            other.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
+        }
+    }
+    
+    void Death()
+    {
+        StopAllCoroutines();
+        //Si da una gema
+        //Si aparece un dialogo
+        //Si salta una cinematica
+    }
+
+    public override void TakeDamage(float _damage)
+    {
+        base.TakeDamage(_damage);
+        Debug.Log("Daño hecho al Boss");
+        Debug.Log(death);
+        if (death == true)
+        {
+            Debug.Log("Se ha muerto el Boss");
+            //rb.linearVelocity = Vector2.zero;
+            ChangeState(BossStates.Death);
         }
     }
 }

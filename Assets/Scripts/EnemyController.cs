@@ -107,10 +107,10 @@ public class EnemyController : MonoBehaviour
         following = true;
     }
 
-    public void TakeDamage(float _damage)
+    public virtual void TakeDamage(float _damage)
     {
         life -= _damage;
-        if (life <= 0 && following)
+        if (life <= 0)
         {
             animator.SetTrigger("Dead");
             following = false;
