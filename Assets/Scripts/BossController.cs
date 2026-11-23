@@ -8,6 +8,10 @@ public class BossController : EnemyController
     
     [SerializeField]
     private BossStates bossState;
+
+    [SerializeField]
+    private GameObject hitSprite;
+    private CapsuleCollider2D collider;
     
     [SerializeField]
     private bool atacking = false;
@@ -46,9 +50,9 @@ public class BossController : EnemyController
     [SerializeField]
     private float minX, maxX;
     [SerializeField]
-    private Animator[] lanzasBoss2, lanzasBoss3;
+    private float knockbackForce;
     [SerializeField]
-    private Animator lanzasBoss1, lanzasBoss4;
+    private Animator lanzasBoss1, lanzasBoss2, lanzasBoss3, lanzasBoss4;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,8 +62,10 @@ public class BossController : EnemyController
         
         player = GameObject.Find("Prota").transform;
         
+        collider = GetComponent<CapsuleCollider2D>();
+        
         //Es para debug//
-        ChangeState(BossStates.Waiting);
+        ChangeState(BossStates.Jump);
     }
 
     // Update is called once per frame
@@ -160,6 +166,7 @@ public class BossController : EnemyController
     {
         atacking = true;
         animator.SetBool("Roll", true);
+        collider.size = new Vector2(0.83f, 2.573281f);
         yield return new WaitForSeconds(1.292f);
         rolling = true;
 
@@ -171,7 +178,7 @@ public class BossController : EnemyController
         
         animator.SetBool("Roll", false);
         rb.linearVelocity = Vector2.zero;
-            
+        collider.size = new Vector2(3.848619f, 2.573281f);
         yield return new WaitForSeconds(2f);
         
         ChangeState(BossStates.Waiting);
@@ -233,8 +240,6 @@ public class BossController : EnemyController
             yield return null;
         }
         
-        
-        
         /*//Subida
         while (t < 1)
         {
@@ -257,14 +262,22 @@ public class BossController : EnemyController
         
         animator.SetBool("Jump", false);
         yield return new WaitForSeconds(0.58f);
+        lanzasBoss1.SetTrigger("Activate");
+        lanzasBoss2.SetTrigger("Activate");
+        lanzasBoss3.SetTrigger("Activate");
+        lanzasBoss4.SetTrigger("Activate");
         ChangeState(BossStates.Waiting);
     }
 
     IEnumerator SpikeAttack()
     {
         animator.SetBool("Spikes", true);
+        collider.size = new Vector2(2.78f, 2.573281f);
+        collider.offset = new Vector2(-0.33f, 1.27f);
         yield return new WaitForSeconds(3f);
         animator.SetBool("Spikes", false);
+        collider.size = new Vector2(3.848619f, 2.573281f);
+        collider.offset = new Vector2(-0.19f, 1.27f);
         yield return new WaitForSeconds(0.83f);
         ChangeState(BossStates.Waiting);
     }
@@ -304,7 +317,23 @@ public class BossController : EnemyController
         
         if (other.gameObject.tag == "Player" && atacking == true)
         {
+            rolling = false;
             other.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
+            
+            if (bossState == BossStates.Jump)
+            {
+                Vector3 direction = other.transform.position - transform.position;
+                Vector2 direccionEmpuje = Vector2.zero;
+                if (direction.x < 0)
+                {
+                    direccionEmpuje =  Vector2.right;
+                }
+                else
+                {
+                    direccionEmpuje =  Vector2.left;
+                }
+                player.gameObject.GetComponent<PlayerController>().KnockBack(direccionEmpuje, knockbackForce);
+            }
         }
     }
     
@@ -327,5 +356,16 @@ public class BossController : EnemyController
             //rb.linearVelocity = Vector2.zero;
             ChangeState(BossStates.Death);
         }
+        else
+        {
+            StartCoroutine(Hit());
+        }
+    }
+
+    IEnumerator Hit()
+    {
+        hitSprite.SetActive(true);
+        yield return new WaitForSeconds(0.2f);
+        hitSprite.SetActive(false);
     }
 }

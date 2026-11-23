@@ -17,13 +17,19 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
     private LevelManager lm;
+    
+    [SerializeField]
+    private float inmunityTime;
+    [SerializeField]
+    private AnimationCurve inmunityAnim;
+    
     [SerializeField]
     private GameObject fireballPrefab;
     [SerializeField]
     private Transform fireballSpawnPoint;
     [SerializeField]
     private float fuerza = 10f;
-    
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -214,11 +220,45 @@ public class PlayerController : MonoBehaviour
             comboCount = 0;
             canMove = true;
             animator.SetInteger("Combo", comboCount);
+            StartCoroutine(InmunityTemp());
         }
     }
 
     public void FinishHardAttack()
     {
+        canMove = true;
+    }
+    
+    IEnumerator InmunityTemp()
+    {
+        SpriteRenderer spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        
+        gameObject.layer = 10;
+        float t = 0;
+        Color temp = spriteRenderer.color;
+        while (t < inmunityTime)
+        {
+            t += Time.deltaTime;
+            float value = inmunityAnim.Evaluate(t / inmunityTime);
+            temp.a = value;
+            spriteRenderer.color = temp;
+            yield return null;
+        }
+        gameObject.layer = 8;
+        temp.a = 1;
+        spriteRenderer.color = temp;
+    }
+
+    public void KnockBack(Vector2 direction,  float knockBack)
+    {
+        StartCoroutine(KnockBackRoutine(direction, knockBack));
+    }
+
+    IEnumerator KnockBackRoutine(Vector2 direction, float knockBackForce)
+    {
+        canMove = false;
+        rb.AddForce(direction * knockBackForce);
+        yield return new WaitForSeconds(1f);
         canMove = true;
     }
 }

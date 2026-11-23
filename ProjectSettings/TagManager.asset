@@ -17,9 +17,9 @@ TagManager:
   - UI
   - EnemyProjectile
   - Enemy
-  - 
-  - 
-  - 
+  - Player
+  - PlayerMagic
+  - Inmunity
   - 
   - 
   - 
