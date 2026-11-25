@@ -8,6 +8,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float jumpForce;
     
+    [SerializeField]
+    private bool isEscalera;
+    
     private int jumpCount;
     private int comboCount;
     
@@ -42,9 +45,25 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         if (canMove == false)
         {
             return;
+        }
+        
+        if (isEscalera == true)
+        {
+            Debug.Log("Dentro Escalera");
+            float inputY = Input.GetAxis("Vertical");
+            if (inputY != 0)
+            {
+                animator.SetBool("Subir", true);
+                rb.linearVelocityY = speed * inputY;
+                animator.SetFloat("Subiendo", inputY);
+                rb.gravityScale = 0;
+                return;
+            }
+            animator.SetFloat("Subiendo", inputY);
         }
         
         //Mover
@@ -199,6 +218,21 @@ public class PlayerController : MonoBehaviour
             other.gameObject.GetComponent<EnemyController>().TakeDamage(GameManager.instance.gameData.Damage);
             //Llamaremos a la funcion del enemigo para recibir daño
             //Debug.Log("Funciona");
+        }
+
+        if (other.tag == "Escalera")
+        {
+            isEscalera = true;
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.tag == "Escalera")
+        {
+            isEscalera = false;
+            animator.SetBool("Subir", false);
+            rb.gravityScale = 1;
         }
     }
 

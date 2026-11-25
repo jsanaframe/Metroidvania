@@ -3,8 +3,8 @@
 --- !u!1 &566910661526563760
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 3037530248332430664, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
@@ -20,8 +20,8 @@ GameObject:
 --- !u!4 &962257874607626264
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4500041656372461730, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 566910661526563760}
   serializedVersion: 2
@@ -36,8 +36,8 @@ Transform:
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4859746219557715419, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 566910661526563760}
   m_Enabled: 1
@@ -95,8 +95,8 @@ SpriteRenderer:
 --- !u!1 &1048624817347005516
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 5259599309694706395, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
@@ -112,8 +112,8 @@ GameObject:
 --- !u!4 &2258187937052756750
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 2512045096032831895, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1048624817347005516}
   serializedVersion: 2
@@ -128,8 +128,8 @@ Transform:
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4529164663960639161, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1048624817347005516}
   m_Enabled: 1
@@ -195,14 +195,14 @@ GameObject:
   - component: {fileID: 394987579785113450}
   - component: {fileID: 6200430037285767657}
   - component: {fileID: 6667716895314541300}
-  - component: {fileID: 4935189590400160367}
+  - component: {fileID: 7719459047472268859}
   m_Layer: 0
   m_Name: LanzasBoss2 (1)
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &394987579785113450
 Transform:
   m_ObjectHideFlags: 0
@@ -293,7 +293,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &4935189590400160367
+--- !u!114 &7719459047472268859
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -302,10 +302,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4022230765317833960}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3baf29c8bd941c949953865c36533a8e, type: 3}
+  m_Script: {fileID: 11500000, guid: c011233e8f4961e42b099184fbe8dd31, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  speed: 0
+  m_EditorClassIdentifier: Assembly-CSharp::LanzasBossController
   damage: 10
 --- !u!1 &5216071026490224405
 GameObject:
@@ -366,27 +365,27 @@ Animator:
 --- !u!1 &6187667999414830811
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 5954507337869584955, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3345638391827649749}
   - component: {fileID: 2171593689470503797}
   - component: {fileID: 2822931245110727758}
-  - component: {fileID: 5507873015048166024}
+  - component: {fileID: 8625679826157939535}
   m_Layer: 0
   m_Name: LanzasBoss2
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3345638391827649749
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 8742032989166068979, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6187667999414830811}
   serializedVersion: 2
@@ -402,8 +401,8 @@ Transform:
 --- !u!61 &2171593689470503797
 BoxCollider2D:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 8790361313851841082, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6187667999414830811}
   m_Enabled: 1
@@ -449,8 +448,8 @@ BoxCollider2D:
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 3230689307279545548, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-  m_PrefabInstance: {fileID: 2472195887259971559}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6187667999414830811}
   m_BodyType: 1
@@ -472,6 +471,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &8625679826157939535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6187667999414830811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c011233e8f4961e42b099184fbe8dd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LanzasBossController
+  damage: 10
 --- !u!1 &8578310535072693023
 GameObject:
   m_ObjectHideFlags: 0
@@ -656,90 +668,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1001 &2472195887259971559
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 9057510977783825503}
-    m_Modifications:
-    - target: {fileID: 0}
-      propertyPath: m_BodyType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_Name
-      value: LanzasBoss2
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_TagString
-      value: Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalPosition.x
-      value: -4.26
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalPosition.y
-      value: -0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 0}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5954507337869584955, guid: d470a175d07c9604aaae1bfbaf9fe955, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5507873015048166024}
-  m_SourcePrefab: {fileID: 0}
---- !u!114 &5507873015048166024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6187667999414830811}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3baf29c8bd941c949953865c36533a8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  speed: 0
-  damage: 10

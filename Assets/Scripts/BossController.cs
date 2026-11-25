@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -53,6 +54,10 @@ public class BossController : EnemyController
     private float knockbackForce;
     [SerializeField]
     private Animator lanzasBoss1, lanzasBoss2, lanzasBoss3, lanzasBoss4;
+    [SerializeField]
+    private float tiempoEntreLanzas;
+
+    public static Action OnBossDefeated;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -65,7 +70,19 @@ public class BossController : EnemyController
         collider = GetComponent<CapsuleCollider2D>();
         
         //Es para debug//
-        ChangeState(BossStates.Jump);
+        //ChangeState(BossStates.Jump);
+
+        StartBoss.OnCombatStart += StartCombat;
+    }
+
+    void StartCombat()
+    {
+        ChangeState(BossStates.Waiting);
+    }
+
+    private void OnDisable()
+    {
+        StartBoss.OnCombatStart -= StartCombat;
     }
 
     // Update is called once per frame
@@ -263,9 +280,17 @@ public class BossController : EnemyController
         animator.SetBool("Jump", false);
         yield return new WaitForSeconds(0.58f);
         lanzasBoss1.SetTrigger("Activate");
-        lanzasBoss2.SetTrigger("Activate");
-        lanzasBoss3.SetTrigger("Activate");
-        lanzasBoss4.SetTrigger("Activate");
+        yield return new WaitForSeconds(tiempoEntreLanzas);
+        Debug.Log(tiempoEntreLanzas + " 1");
+        lanzasBoss2.SetTrigger("Activate22");
+        yield return new WaitForSeconds(tiempoEntreLanzas);
+        Debug.Log(tiempoEntreLanzas + " 2");
+        lanzasBoss3.SetTrigger("Activate33");
+        yield return new WaitForSeconds(tiempoEntreLanzas);
+        Debug.Log(tiempoEntreLanzas + " 3");
+        lanzasBoss4.SetTrigger("Activate44");
+        yield return new WaitForSeconds(tiempoEntreLanzas);
+        Debug.Log(tiempoEntreLanzas + " 4");
         ChangeState(BossStates.Waiting);
     }
 
@@ -340,6 +365,7 @@ public class BossController : EnemyController
     void Death()
     {
         StopAllCoroutines();
+        OnBossDefeated?.Invoke();
         //Si da una gema
         //Si aparece un dialogo
         //Si salta una cinematica
