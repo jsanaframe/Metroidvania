@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 428282158861434667}
   - component: {fileID: 8720557534736352544}
   - component: {fileID: 6641451076759567321}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Prota
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -258,7 +258,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &6641451076759567321
 MonoBehaviour:
@@ -274,6 +274,77 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
   jumpForce: 7
+  isEscalera: 0
+  inmunityTime: 0.5
+  inmunityAnim:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.7
+      inSlope: -2.9999998
+      outSlope: -2.9999998
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.1
+      value: 0.4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.2
+      value: 0.7
+      inSlope: 0.00000011920929
+      outSlope: 0.00000011920929
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.3
+      value: 0.4
+      inSlope: 0.00000023841858
+      outSlope: 0.00000023841858
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4
+      value: 0.7
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5
+      value: 0.4
+      inSlope: -0.00000047683716
+      outSlope: -0.00000047683716
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.6
+      value: 0.7
+      inSlope: 2.999999
+      outSlope: 2.999999
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   fireballPrefab: {fileID: 5232805116297938347, guid: bcdc4949590ac394cb468323a0e7baf2, type: 3}
   fireballSpawnPoint: {fileID: 2945683708581341198}
   fuerza: 200

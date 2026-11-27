@@ -12,7 +12,7 @@ public class RomperCofreController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Weapon")
+        if (other.gameObject.tag == "Weapon" || other.gameObject.layer == 9)
         {
             Debug.Log("Arma choca cofre");
             ElegirOpcionCofre(transform.position);
@@ -23,6 +23,7 @@ public class RomperCofreController : MonoBehaviour
                 clone.transform.GetChild(i).GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-1f,1f),Random.Range(0f,1f)) * 300);
             }
             Destroy(clone, 0.5f);
+            //Destroy(clone, 2f);
             Destroy(gameObject);
         }
     }

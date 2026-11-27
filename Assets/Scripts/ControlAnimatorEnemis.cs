@@ -6,6 +6,11 @@ public class ControlAnimatorEnemis : MonoBehaviour
     {
         transform.parent.GetComponent<GoblinController>().GoblinLanza();
     }
+    
+    public void DemonioFuegoAttack()
+    {
+        transform.parent.GetComponent<DemonioController>().DemonioFuego();
+    }
 
     public void BossSpikesAttack()
     {

@@ -19,6 +19,7 @@ public class DemonioController : EnemyController
     
     public void DemonioFuego()
     {
-        Instantiate(fuegoPrefab, fuegoSpawnPoint.position, fuegoSpawnPoint.rotation);
+        GameObject fuegoTemp = Instantiate(fuegoPrefab, fuegoSpawnPoint.position, fuegoSpawnPoint.rotation);
+        Destroy(fuegoTemp, 1.7f);
     }
 }

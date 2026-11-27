@@ -25,6 +25,9 @@ public class PlayerController : MonoBehaviour
     private float inmunityTime;
     [SerializeField]
     private AnimationCurve inmunityAnim;
+
+    [SerializeField]
+    private bool isInmune = false;
     
     [SerializeField]
     private GameObject fireballPrefab;
@@ -238,6 +241,10 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage(float _damage)
     {
+        if (isInmune)
+        {
+            return;
+        }
         GameManager.instance.gameData.Life -= _damage;
         lm.UpdateLifeBar();
         if (GameManager.instance.gameData.Life <= 0 && canMove == true)
@@ -265,6 +272,7 @@ public class PlayerController : MonoBehaviour
     
     IEnumerator InmunityTemp()
     {
+        isInmune = true;
         SpriteRenderer spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
         
         gameObject.layer = 10;
@@ -281,6 +289,7 @@ public class PlayerController : MonoBehaviour
         gameObject.layer = 8;
         temp.a = 1;
         spriteRenderer.color = temp;
+        isInmune = false;
     }
 
     public void KnockBack(Vector2 direction,  float knockBack)

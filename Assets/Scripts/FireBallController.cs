@@ -21,6 +21,12 @@ public class FireBallController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.gameObject.layer == 12)
+        {
+            Debug.Log("Colisionado con Cofre");
+            anim.SetTrigger("Collision");
+            rb.linearVelocityX = 0;
+        }
         if (other.tag == "Ground")
         {
             Debug.Log("Colisionado con Mundo");

@@ -282,6 +282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Prota
       objectReference: {fileID: 0}
+    - target: {fileID: 6641451076759567321, guid: cf083e509604d0649938fa58bb5802d1, type: 3}
+      propertyPath: inmunityTime
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8482334131060477465, guid: cf083e509604d0649938fa58bb5802d1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1830,6 +1834,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &583296054
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 583296055}
+  m_Layer: 0
+  m_Name: FuegoSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &583296055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583296054}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.367, y: 0.105, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1390453229}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &590742383
 GameObject:
   m_ObjectHideFlags: 0
@@ -2284,8 +2319,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   lifeBar: {fileID: 919865005}
   manaBar: {fileID: 1957449584}
-  healthPocionesText: {fileID: 0}
-  manaPocionesText: {fileID: 0}
+  healthPocionesText: {fileID: 927192821}
+  manaPocionesText: {fileID: 2123714964}
   spawnPoint:
   - {fileID: 427732208}
   - {fileID: 1889896511}
@@ -3323,7 +3358,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1000148898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95237,8 +95272,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.043149948, y: 0.09862852}
-  m_Size: {x: 0.5862999, y: 1.0904095}
+  m_Offset: {x: 0.045084476, y: 0.09862852}
+  m_Size: {x: 0.66192913, y: 1.0904095}
   m_Direction: 0
 --- !u!4 &1095169924
 Transform:
@@ -95298,11 +95333,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DemonioController
   speed: 5
   distanceToAttack: 3
-  attackRate: 3
+  attackRate: 5
   damage: 2
   life: 5
-  fuegoPrefab: {fileID: 0}
-  fuegoSpawnPoint: {fileID: 0}
+  fuegoPrefab: {fileID: 8437055814013899552, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+  fuegoSpawnPoint: {fileID: 583296055}
 --- !u!1 &1095428192
 GameObject:
   m_ObjectHideFlags: 0
@@ -96162,14 +96197,37 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6565545444529395664, guid: e64bf266978d503489997fc9bce3db90, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 583296055}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 487299542891443759, guid: e64bf266978d503489997fc9bce3db90, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1390453231}
   m_SourcePrefab: {fileID: 100100000, guid: e64bf266978d503489997fc9bce3db90, type: 3}
 --- !u!4 &1390453229 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6565545444529395664, guid: e64bf266978d503489997fc9bce3db90, type: 3}
   m_PrefabInstance: {fileID: 1390453228}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1390453230 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 487299542891443759, guid: e64bf266978d503489997fc9bce3db90, type: 3}
+  m_PrefabInstance: {fileID: 1390453228}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1390453231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390453230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8065767514f42f14b9dfc68b7679dc40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlAnimatorEnemis
 --- !u!1 &1394126182
 GameObject:
   m_ObjectHideFlags: 0
@@ -96915,6 +96973,10 @@ MonoBehaviour:
   - {fileID: 1906336749}
   - {fileID: 2041411616}
   - {fileID: 279560286}
+  duration: 0
+  fuerza: 0
+  frequency: 0
+  smoothness: 0
 --- !u!1 &1652867474
 GameObject:
   m_ObjectHideFlags: 0
@@ -100689,6 +100751,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bcdc4949590ac394cb468323a0e7baf2, type: 3}
+--- !u!1001 &7271296212630533520
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 289129325929526979, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.016389
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5395062
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914270164845722789, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8437055814013899552, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_Name
+      value: FireBreath
+      objectReference: {fileID: 0}
+    - target: {fileID: 8437055814013899552, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -100716,3 +100843,4 @@ SceneRoots:
   - {fileID: 679859426}
   - {fileID: 3250467108993241289}
   - {fileID: 284153062}
+  - {fileID: 7271296212630533520}
