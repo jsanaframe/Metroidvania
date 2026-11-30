@@ -23,8 +23,11 @@ public class TrampillaController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            Debug.Log("Player Detected en Trampilla");
-            Invoke("ActivarTrampa", 0.5f);
+            if (collision.GetContact(0).normal == Vector2.up)
+            {
+                Debug.Log("Player Detected en Trampilla");
+                Invoke("ActivarTrampa", 0.5f);
+            }
         }
     }
 

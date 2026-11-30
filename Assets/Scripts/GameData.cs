@@ -35,6 +35,9 @@ public class GameData
     [SerializeField]
     private Vector3 savePosition;
 
+    [SerializeField]
+    private bool canDash = false;
+
     //Constructor
     public GameData()
     {
@@ -49,6 +52,7 @@ public class GameData
         manaPotionsCount = 1;
         scene = 1;
         savePosition = Vector3.zero;
+        canDash = false;
     }
 
     public float Life
@@ -114,5 +118,11 @@ public class GameData
     {
         get { return savePosition; }
         set { savePosition = value; }
+    }
+
+    public bool CanDash
+    {
+        get { return canDash; }
+        set { canDash = value; }
     }
 }

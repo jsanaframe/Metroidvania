@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -21,8 +22,8 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private LevelManager lm;
     
-    [SerializeField]
-    private float inmunityTime;
+    //[SerializeField]
+    //private float inmunityTime;
     [SerializeField]
     private AnimationCurve inmunityAnim;
 
@@ -35,6 +36,10 @@ public class PlayerController : MonoBehaviour
     private Transform fireballSpawnPoint;
     [SerializeField]
     private float fuerza = 10f;
+    
+    private bool isDashing = false;
+
+    private float paredTime;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -113,6 +118,8 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("Jump", false);
             animator.SetBool("Falling", false);
+            animator.SetBool("FallingPared", false);
+            animator.SetBool("Pared", false);
             jumpCount = 0;
             //Debug.Log("Toco Suelo");
         }
@@ -128,6 +135,9 @@ public class PlayerController : MonoBehaviour
         //Saltar
         if (Input.GetButtonDown("Jump") && jumpCount < GameManager.instance.gameData.MaxJumps && comboCount == 0)
         {
+            rb.gravityScale = 1;
+            animator.SetBool("Pared", false);
+            animator.SetBool("ParedFalling", false);
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
             animator.SetBool("Jump", true);
             jumpCount++;
@@ -188,6 +198,14 @@ public class PlayerController : MonoBehaviour
             
         }
         
+        //Hacer DASH
+        if (Input.GetButtonDown("Dash") && cooldownObjeto == false && GameManager.instance.gameData.CanDash == true)
+        {
+            Debug.Log("Activar Dash");
+            animator.SetTrigger("Dash");
+            StartCoroutine(Dash());
+        }
+        
     }
 
     IEnumerator CoolDown(float waitTime)
@@ -197,6 +215,26 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(waitTime);
         Debug.Log("Acabado CoolDown de " + waitTime);
         cooldownObjeto = false;
+    }
+
+    IEnumerator Dash()
+    {
+        isDashing = true;
+        canMove = false;
+        StartCoroutine(CoolDown(2f));
+        StartCoroutine(InmunityTemp(0.5f));
+        if (transform.eulerAngles.y > 90)
+        {
+            rb.linearVelocityX = -speed * 1.5f;
+        }
+        else
+        {
+            rb.linearVelocityX = speed * 1.5f;
+        }
+        yield return new WaitForSeconds(0.5f);
+        rb.linearVelocityX = 1f;
+        canMove = true;
+        isDashing = false;
     }
     
     public void FinishAttack1()
@@ -239,6 +277,50 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.tag == "Enemy" && isDashing == true)
+        {
+            other.gameObject.GetComponent<EnemyController>().TakeDamage(GameManager.instance.gameData.Damage);
+        }
+
+        if (other.gameObject.tag == "Ground")
+        {
+            if (other.GetContact(0).normal == Vector2.right || other.GetContact(0).normal == Vector2.left)
+            {
+                StopCoroutine(CountDownPared());
+                animator.SetBool("Jump", false);
+                animator.SetBool("Pared", true);
+                rb.gravityScale = 0;
+                rb.linearVelocity = Vector2.zero;
+                StartCoroutine(CountDownPared());
+            }
+            else
+            {
+                animator.SetBool("ParedFalling", false);
+                animator.SetBool("Pared", false);
+            }
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        animator.SetBool("Pared", false);
+        animator.SetBool("ParedFalling", false);
+        rb.gravityScale = 1;
+        animator.SetBool("Jump", true);
+    }
+
+    IEnumerator CountDownPared()
+    {
+        yield return new WaitForSeconds(2f);
+        
+        animator.SetBool("ParedFalling", true);
+        rb.gravityScale = 0.5f;
+        //animator.SetBool("ParedFalling", false);
+        yield return null;
+    }
+
     public void TakeDamage(float _damage)
     {
         if (isInmune)
@@ -261,7 +343,7 @@ public class PlayerController : MonoBehaviour
             comboCount = 0;
             canMove = true;
             animator.SetInteger("Combo", comboCount);
-            StartCoroutine(InmunityTemp());
+            StartCoroutine(InmunityTemp(0.5f));
         }
     }
 
@@ -270,7 +352,7 @@ public class PlayerController : MonoBehaviour
         canMove = true;
     }
     
-    IEnumerator InmunityTemp()
+    IEnumerator InmunityTemp(float inmunityTime)
     {
         isInmune = true;
         SpriteRenderer spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();

@@ -27,6 +27,10 @@ public class Gema : MonoBehaviour
             }
             case "Dash":
             {
+                if (GameManager.instance.gameData.CanDash == true)
+                {
+                    Destroy(gameObject);
+                }
                 break;
             }
             case "MagicAttack":
@@ -60,6 +64,8 @@ public class Gema : MonoBehaviour
                 }
                 case "Dash":
                 {
+                    Debug.Log("Dash");
+                    GameManager.instance.gameData.CanDash = true;
                     break;
                 }
                 case "MagicAttack":
