@@ -9,6 +9,7 @@ TagManager:
   - Weapon
   - BossDoor
   - Escalera
+  - Victory
   layers:
   - Default
   - TransparentFX
@@ -24,7 +25,7 @@ TagManager:
   - CofresRotos
   - Cofres
   - Escaleras
-  - 
+  - SueloFalso
   - 
   - 
   - 

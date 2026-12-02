@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -11,6 +12,8 @@ public class PlayerController : MonoBehaviour
     
     [SerializeField]
     private bool isEscalera;
+    [SerializeField]
+    private List <GameObject> sueloFalso;
     
     private int jumpCount;
     private int comboCount;
@@ -40,6 +43,11 @@ public class PlayerController : MonoBehaviour
     private bool isDashing = false;
 
     private float paredTime;
+    
+    [SerializeField]
+    private bool isPared = false;
+    
+    private IEnumerator coroutineTiempoPared; //Es la variable que se asignara la courutina CountDownPared
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -48,6 +56,14 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = transform.GetChild(0).GetComponent<Animator>();
         lm = GameObject.Find("LevelManager").GetComponent<LevelManager>();
+        GameObject [] temp = GameObject.FindGameObjectsWithTag("Ground");
+        for (int i = 0; i < temp.Length; i++)
+        {
+            if (temp[i].layer == 14)
+            {
+                sueloFalso.Add(temp[i]);
+            }
+        }
     }
 
     // Update is called once per frame
@@ -59,20 +75,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
-        if (isEscalera == true)
-        {
-            Debug.Log("Dentro Escalera");
-            float inputY = Input.GetAxis("Vertical");
-            if (inputY != 0)
-            {
-                animator.SetBool("Subir", true);
-                rb.linearVelocityY = speed * inputY;
-                animator.SetFloat("Subiendo", inputY);
-                rb.gravityScale = 0;
-                return;
-            }
-            animator.SetFloat("Subiendo", inputY);
-        }
+        
         
         //Mover
         float inputX = Input.GetAxis("Horizontal");
@@ -103,6 +106,7 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("Run", false);
         }
         
+        //Mirar si esta en el suelo
         Collider2D[] temp = Physics2D.OverlapCircleAll(transform.position, 0.01f);
         bool isGrounded = false;
         for (int i = 0; i < temp.Length; i++)
@@ -129,18 +133,40 @@ public class PlayerController : MonoBehaviour
             {
                 jumpCount++;
             }
+            Debug.Log("Falling");
             animator.SetBool("Falling", true);
         }
 
         //Saltar
-        if (Input.GetButtonDown("Jump") && jumpCount < GameManager.instance.gameData.MaxJumps && comboCount == 0)
+        if (Input.GetButtonDown("Jump") && ((jumpCount < GameManager.instance.gameData.MaxJumps && comboCount == 0) || isPared)) //Los parentesis juntan condiciones
         {
+            //Debug.Log("Jump");
             rb.gravityScale = 1;
             animator.SetBool("Pared", false);
             animator.SetBool("ParedFalling", false);
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
             animator.SetBool("Jump", true);
             jumpCount++;
+        }
+        
+        if (isEscalera == true)
+        {
+            Debug.Log("Dentro Escalera");
+            float inputY = Input.GetAxis("Vertical");
+            if (inputY != 0)
+            {
+                animator.SetBool("Subir", true);
+                rb.linearVelocityY = speed * inputY;
+                animator.SetFloat("Subiendo", inputY);
+                rb.gravityScale = 0;
+                Debug.Log("Subir True");
+                for (int i = 0; i < sueloFalso.Count; i++)
+                {
+                    sueloFalso[i].GetComponent<Collider2D>().enabled = false;
+                }
+                return;
+            }
+            animator.SetFloat("Subiendo", inputY);
         }
 
         //Ataque
@@ -264,6 +290,12 @@ public class PlayerController : MonoBehaviour
         if (other.tag == "Escalera")
         {
             isEscalera = true;
+            
+        }
+
+        if (other.tag == "Victory")
+        {
+            lm.ActivePanelVictory();
         }
     }
 
@@ -274,6 +306,10 @@ public class PlayerController : MonoBehaviour
             isEscalera = false;
             animator.SetBool("Subir", false);
             rb.gravityScale = 1;
+            for (int i = 0; i < sueloFalso.Count; i++)
+            {
+                sueloFalso[i].GetComponent<Collider2D>().enabled = true;
+            }
         }
     }
 
@@ -284,33 +320,35 @@ public class PlayerController : MonoBehaviour
             other.gameObject.GetComponent<EnemyController>().TakeDamage(GameManager.instance.gameData.Damage);
         }
 
-        if (other.gameObject.tag == "Ground")
+        if (GameManager.instance.gameData.CanGrab == true)
         {
-            if (other.GetContact(0).normal == Vector2.right || other.GetContact(0).normal == Vector2.left)
+            if (other.gameObject.tag == "Ground")
             {
-                StopCoroutine(CountDownPared());
-                animator.SetBool("Jump", false);
-                animator.SetBool("Pared", true);
-                rb.gravityScale = 0;
-                rb.linearVelocity = Vector2.zero;
-                StartCoroutine(CountDownPared());
-            }
-            else
-            {
-                animator.SetBool("ParedFalling", false);
-                animator.SetBool("Pared", false);
+                if (other.GetContact(0).normal == Vector2.right || other.GetContact(0).normal == Vector2.left)
+                {
+                    isPared = true;
+                    animator.SetBool("Jump", false);
+                    animator.SetBool("Pared", true);
+                    rb.gravityScale = 0;
+                    rb.linearVelocity = Vector2.zero;
+
+                    if (coroutineTiempoPared != null)
+                    {
+                        StopCoroutine(coroutineTiempoPared); //Para poder parar una courotina se tiene que asignarle una variable a esa couritina
+                    }
+                
+                    coroutineTiempoPared = CountDownPared();
+                    StartCoroutine(coroutineTiempoPared); //Aqui llama a esa variable
+                }
+                else
+                {
+                    animator.SetBool("ParedFalling", false);
+                    animator.SetBool("Pared", false);
+                }
             }
         }
     }
-
-    private void OnCollisionExit2D(Collision2D other)
-    {
-        animator.SetBool("Pared", false);
-        animator.SetBool("ParedFalling", false);
-        rb.gravityScale = 1;
-        animator.SetBool("Jump", true);
-    }
-
+    
     IEnumerator CountDownPared()
     {
         yield return new WaitForSeconds(2f);
@@ -321,6 +359,20 @@ public class PlayerController : MonoBehaviour
         yield return null;
     }
 
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        if (isEscalera == true)
+        {
+            return;
+        }
+        Debug.Log("Jump");
+        animator.SetBool("Pared", false);
+        animator.SetBool("ParedFalling", false);
+        rb.gravityScale = 1;
+        animator.SetBool("Jump", true);
+        isPared = false;
+    }
+    
     public void TakeDamage(float _damage)
     {
         if (isInmune)
@@ -335,6 +387,8 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("Dead");
             canMove = false;
             rb.linearVelocityX = 0;
+            StartCoroutine(CoolDownDead());
+            
         }
         else if (GameManager.instance.gameData.Life > 0)
         {
@@ -345,6 +399,12 @@ public class PlayerController : MonoBehaviour
             animator.SetInteger("Combo", comboCount);
             StartCoroutine(InmunityTemp(0.5f));
         }
+    }
+
+    IEnumerator CoolDownDead()
+    {
+        yield return new WaitForSeconds(1f);
+        lm.ActivePanelGameOver();
     }
 
     public void FinishHardAttack()

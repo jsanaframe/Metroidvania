@@ -37,6 +37,9 @@ public class GameData
 
     [SerializeField]
     private bool canDash = false;
+    
+    [SerializeField]
+    private bool canGrab = false;
 
     //Constructor
     public GameData()
@@ -53,6 +56,7 @@ public class GameData
         scene = 1;
         savePosition = Vector3.zero;
         canDash = false;
+        canGrab = false;
     }
 
     public float Life
@@ -124,5 +128,11 @@ public class GameData
     {
         get { return canDash; }
         set { canDash = value; }
+    }
+
+    public bool CanGrab
+    {
+        get { return canGrab; }
+        set { canGrab = value; }
     }
 }

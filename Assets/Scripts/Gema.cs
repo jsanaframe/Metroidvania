@@ -33,8 +33,12 @@ public class Gema : MonoBehaviour
                 }
                 break;
             }
-            case "MagicAttack":
+            case "Grab":
             {
+                if (GameManager.instance.gameData.CanGrab == true)
+                {
+                    Destroy(gameObject);
+                }
                 break;
             }
             default:
@@ -68,8 +72,10 @@ public class Gema : MonoBehaviour
                     GameManager.instance.gameData.CanDash = true;
                     break;
                 }
-                case "MagicAttack":
+                case "Grab":
                 {
+                    Debug.Log("Grab");
+                    GameManager.instance.gameData.CanGrab = true;
                     break;
                 }
                 default:

@@ -276,6 +276,7 @@ MonoBehaviour:
   speed: 5
   jumpForce: 7
   isEscalera: 0
+  sueloFalso: []
   inmunityAnim:
     serializedVersion: 2
     m_Curve:
@@ -349,6 +350,7 @@ MonoBehaviour:
   fireballPrefab: {fileID: 5232805116297938347, guid: bcdc4949590ac394cb468323a0e7baf2, type: 3}
   fireballSpawnPoint: {fileID: 2945683708581341198}
   fuerza: 200
+  isPared: 0
 --- !u!1 &6587756087737592219
 GameObject:
   m_ObjectHideFlags: 0

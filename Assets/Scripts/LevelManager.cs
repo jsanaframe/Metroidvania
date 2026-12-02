@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -15,11 +16,12 @@ public class LevelManager : MonoBehaviour
     [SerializeField]
     private Transform [] spawnPoint;
     [SerializeField]
-    private GameObject gemsPanel, gameOverPanel, victoriaPanel;
+    private GameObject gemsPanel, gameOverPanel, victoriaPanel, fondo;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        fondo.SetActive(true);
         UpdateLifeBar();
         UpdateManaBar();
         UpdatehealthPocionesText();
@@ -77,4 +79,47 @@ public class LevelManager : MonoBehaviour
         Time.timeScale = 1;
         gemsPanel.SetActive(false);
     }
+    
+    public void ActivePanelVictory()
+    {
+        victoriaPanel.SetActive(true);
+        Time.timeScale = 0;
+        fondo.SetActive(false);
+    }
+    
+    public void ActivePanelGameOver()
+    {
+        //AudioManager.instance.StopMusic();
+        gameOverPanel.SetActive(true);
+        Time.timeScale = 0;
+        fondo.SetActive(false);
+    }
+    /*public bool isVictory()
+    {
+        return victoriaPanel.activeInHierarchy;
+    }
+    
+    public bool isGameOver()
+    {
+        return gameOverPanel.activeInHierarchy;
+    }*/
+
+    public void MainMenuButton()
+    {
+        //AudioManager.instance.StopMusic();
+        SceneManager.LoadScene(0);
+    }
+
+    public void ContinueButton()
+    {
+        //GameManager.instance.gameData.totalLives = 3;
+        //GameManager.instance.gameData.totalCoins = 0;
+        //AudioManager.instance.StopSfx();
+        GameManager.instance.LoadData();
+        GameManager.instance.isFromLoad = true;
+        SceneManager.LoadScene(GameManager.instance.gameData.Scene);
+        fondo.SetActive(true);
+    }
+    
+    
 }
