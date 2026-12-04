@@ -46,10 +46,18 @@ public class GameManager : MonoBehaviour
 
     public void LoadData()
     {
-        string data = PlayerPrefs.GetString(saveSlot);
-        gameData = JsonUtility.FromJson<GameData>(data);
+        if (PlayerPrefs.HasKey(saveSlot))
+        {
+            string data = PlayerPrefs.GetString(saveSlot);
+            gameData = JsonUtility.FromJson<GameData>(data);
 
-        string data2 = PlayerPrefs.GetString(saveSlot + "scenario");
-        scenarioData = JsonUtility.FromJson<ScenarioData>(data2);
+            string data2 = PlayerPrefs.GetString(saveSlot + "scenario");
+            scenarioData = JsonUtility.FromJson<ScenarioData>(data2);
+        }
+        else
+        {
+            Debug.Log("No saved data");
+            
+        }
     }
 }

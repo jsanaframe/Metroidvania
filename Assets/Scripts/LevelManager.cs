@@ -26,6 +26,7 @@ public class LevelManager : MonoBehaviour
         UpdateManaBar();
         UpdatehealthPocionesText();
         UpdateManaPocionesText();
+        Time.timeScale = 1;
         
         Transform player =  GameObject.FindWithTag("Player").transform;
 
@@ -115,10 +116,27 @@ public class LevelManager : MonoBehaviour
         //GameManager.instance.gameData.totalLives = 3;
         //GameManager.instance.gameData.totalCoins = 0;
         //AudioManager.instance.StopSfx();
-        GameManager.instance.LoadData();
-        GameManager.instance.isFromLoad = true;
-        SceneManager.LoadScene(GameManager.instance.gameData.Scene);
-        fondo.SetActive(true);
+        if (PlayerPrefs.HasKey(GameManager.instance.saveSlot))
+        {
+            GameManager.instance.LoadData();
+            GameManager.instance.isFromLoad = true;
+            SceneManager.LoadScene(GameManager.instance.gameData.Scene);
+            fondo.SetActive(true);
+        }
+        else
+        {
+            GameManager.instance.gameData.Life = 100f;
+            GameManager.instance.gameData.Mana = 50f;
+            GameManager.instance.gameData.MaxJumps = 1;
+            GameManager.instance.gameData.Damage = 5f;
+            GameManager.instance.gameData.Currency = 0;
+            GameManager.instance.gameData.HealthPotionsCount = 3;
+            GameManager.instance.gameData.ManaPotionsCount = 1;
+            GameManager.instance.gameData.CanDash = false;
+            GameManager.instance.gameData.CanGrab = false;
+            
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
     
     

@@ -2505,5 +2505,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gema
   id: DobleJump
-  message: Has conseguido el doble salto, ahora puedes saltar en el aire.
+  message: Has conseguido el doble salto, ahora puedes saltar en el aire. Presiona otra vez el Space.
   particles: {fileID: 239817246268124941}

@@ -44839,11 +44839,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameData:
     life: 2
-    maxLife: 2
+    maxLife: 100
     mana: 50
     maxMana: 50
     maxJumps: 1
-    damage: 5
+    damage: 10
     currency: 0
     healthPotionsCount: 3
     manaPotionsCount: 1
@@ -56124,7 +56124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8482334131060477465, guid: cf083e509604d0649938fa58bb5802d1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5
+      value: 0.44
       objectReference: {fileID: 0}
     - target: {fileID: 8482334131060477465, guid: cf083e509604d0649938fa58bb5802d1, type: 3}
       propertyPath: m_LocalPosition.y

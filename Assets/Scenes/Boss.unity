@@ -4189,7 +4189,7 @@ MonoBehaviour:
   distanceToAttack: 1.5
   attackRate: 1
   damage: 10
-  life: 20
+  life: 6
   bossState: 0
   hitSprite: {fileID: 1050315607}
   atacking: 0

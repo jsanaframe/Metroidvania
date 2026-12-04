@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gema
   id: Dash
-  message: Has conseguido el dash, ahora puedes hacer un dash.
+  message: Has conseguido el dash, ahora puedes hacer un dash. Para hacerlo presiona la tecla F.
   particles: {fileID: 7210350570727343491}
 --- !u!1 &8530048810066171376
 GameObject:

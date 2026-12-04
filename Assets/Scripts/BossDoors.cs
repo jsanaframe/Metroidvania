@@ -23,7 +23,7 @@ public class BossDoors : MonoBehaviour
 
     void OpenDoor()
     {
-        animator.SetBool("CloseDoor", false);
+        animator.SetBool("Open", true);
         collider.enabled = false;
     }
 

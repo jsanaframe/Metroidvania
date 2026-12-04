@@ -2505,5 +2505,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gema
   id: Dash
-  message: Has conseguido el dash, ahora puedes hacer un dash.
+  message: Has conseguido el grab, ahora puedes agararte de las paredes y saltar desde ellas. Salta hacia una pared para agararte y el Space para saltar desde ella.
   particles: {fileID: 526594223027750695}
