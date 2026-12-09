@@ -70,7 +70,7 @@ public class CartelesController : MonoBehaviour
         if (other.tag == "Player")
         {
             tutorialPanel.gameObject.SetActive(false);
-            tutorialPanel.text = "";
+            //tutorialPanel.text = "";
         }
     }
 }
