@@ -10,6 +10,13 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField]
     private GameObject[] slotButtons;
 
+    public AudioClip mainMusic;
+
+    void Start()
+    {
+        AudioManager.instance.PlayMusic(mainMusic);
+    }
+    
     public void IniciarPartida()
     {
         menuInicio.SetActive(false);

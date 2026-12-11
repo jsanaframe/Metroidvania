@@ -51,7 +51,7 @@ MonoBehaviour:
   distanceToAttack: 1.5
   attackRate: 1
   damage: 10
-  life: 6
+  life: 100
   attack: {fileID: 0}
   hit: {fileID: 8300000, guid: ea02f97429d475541803905a96c13fb3, type: 3}
   deathAudio: {fileID: 8300000, guid: cfb0435e6ac2cd548987433d15865729, type: 3}

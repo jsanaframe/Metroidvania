@@ -8,7 +8,9 @@ public class AudioManager : MonoBehaviour
     private AudioSource musicSource, musicSource2;
     private AudioSource ambientSource;
     private AudioSource [] sfxSource;
-    /*Sonidos:
+    /*
+     Sonidos:
+     
         Player: 
             Ataque SI
             Ataque Pesado SI
@@ -127,12 +129,51 @@ public class AudioManager : MonoBehaviour
         }
         
     }
+    public void StopMusic()
+    {
+        musicSource.Stop();
+    }
     
     public void PlayAmbient(AudioClip _clip)
     {
         ambientSource.clip = _clip;
         ambientSource.loop = true;
         ambientSource.Play();
+    }
+    
+    public void StopAmbient()
+    {
+        ambientSource.Stop();
+    }
+
+    public void PlayEscalera(AudioClip _clip)
+    {
+        bool noSound = true;
+        for (int i = 0; i < sfxSource.Length; i++)
+        {
+            if (sfxSource[i].clip == _clip)
+            {
+                if (sfxSource[i].isPlaying == false)
+                {
+                    sfxSource[i].clip = _clip;
+                    sfxSource[i].loop = false;
+                    sfxSource[i].Play();
+                    break;
+                }
+                else
+                {
+                    return;
+                }
+
+                noSound = false;
+            }
+            
+        }
+
+        if (noSound == true)
+        {
+            PlaySFX(_clip);
+        }
     }
 
     public void PlaySFX(AudioClip _clip)
@@ -148,6 +189,28 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
+    
+    public void StopSFX(AudioClip _clip)
+    {
+        sfxSource[1].Stop();
+        
+        /*for (int i = 0; i < sfxSource.Length; i++)
+        {
+            if (sfxSource[i].clip == _clip)
+            {
+                if (sfxSource[i].isPlaying == false)
+                {
+                    sfxSource[i].Stop();
+                    break;
+                }
+                else
+                {
+                    return;
+                }
+            }
+            
+        }*/
+    }
 
     IEnumerator FadeMusic(AudioSource current, AudioSource next, float fadeTime)
     {
@@ -162,4 +225,5 @@ public class AudioManager : MonoBehaviour
             yield return null;
         }
     }
+    
 }

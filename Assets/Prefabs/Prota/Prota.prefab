@@ -355,7 +355,7 @@ MonoBehaviour:
   attack: {fileID: 8300000, guid: c4f36e693a8caa64cbafddbc05f24309, type: 3}
   heavyAttack: {fileID: 8300000, guid: e3f587e50cd66df40aef74db0e79ccfc, type: 3}
   jump: {fileID: 8300000, guid: 3fd152643b73744439ee535701593cfc, type: 3}
-  death: {fileID: 8300000, guid: 21efc2a1ae30a5e42bbc0c3ca2609c49, type: 3}
+  deathAudio: {fileID: 8300000, guid: 21efc2a1ae30a5e42bbc0c3ca2609c49, type: 3}
   hit: {fileID: 8300000, guid: 9c660a6f83401484288eb877024e421b, type: 3}
   magic: {fileID: 8300000, guid: daad094514213424a8c256d0eba7db6c, type: 3}
   escalera: {fileID: 8300000, guid: 2f090d3ff953d154ea23d24eb3d44048, type: 3}

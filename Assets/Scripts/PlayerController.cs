@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
     private IEnumerator coroutineTiempoPared; //Es la variable que se asignara la courutina CountDownPared
 
     [SerializeField]
-    private AudioClip walk, attack, heavyAttack, jump, death, hit, magic, escalera, gemaConsumir, victory;
+    private AudioClip walk, attack, heavyAttack, jump, deathAudio, hit, magic, escalera, gemaConsumir, victory;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -84,7 +84,8 @@ public class PlayerController : MonoBehaviour
         float inputX = Input.GetAxis("Horizontal");
         if (comboCount > 0)
         {
-            AudioManager.instance.PlaySFX(walk);
+            //AudioManager.instance.PlaySFX(walk);
+            //Debug.Log("Audio Walk Player");
             inputX = 0;
         }
         rb.linearVelocityX = speed *  inputX;
@@ -103,7 +104,7 @@ public class PlayerController : MonoBehaviour
         //Correr
         if (inputX != 0)
         {
-            AudioManager.instance.PlaySFX(walk);
+            //AudioManager.instance.PlaySFX(walk);
             animator.SetBool("Run", true);
         }
         else
@@ -146,6 +147,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && ((jumpCount < GameManager.instance.gameData.MaxJumps && comboCount == 0) || isPared)) //Los parentesis juntan condiciones
         {
             AudioManager.instance.PlaySFX(jump);
+            Debug.Log("Audio Jump Player");
             //Debug.Log("Jump");
             rb.gravityScale = 1;
             animator.SetBool("Pared", false);
@@ -162,7 +164,8 @@ public class PlayerController : MonoBehaviour
             float inputY = Input.GetAxis("Vertical");
             if (inputY != 0)
             {
-                AudioManager.instance.PlaySFX(escalera);
+                AudioManager.instance.PlayEscalera(escalera);
+                Debug.Log("Audio Escalera Player");
                 animator.SetBool("Subir", true);
                 rb.linearVelocityY = speed * inputY;
                 animator.SetFloat("Subiendo", inputY);
@@ -183,6 +186,7 @@ public class PlayerController : MonoBehaviour
             comboCount = Mathf.Clamp(comboCount + 1, 0, 2);
             animator.SetInteger("Combo", comboCount);
             AudioManager.instance.PlaySFX(attack);
+            Debug.Log("Audio Attack Normal Player");
         }
 
         //HardAttack
@@ -192,6 +196,7 @@ public class PlayerController : MonoBehaviour
             canMove = false;
             rb.linearVelocityX = 0;
             AudioManager.instance.PlaySFX(heavyAttack);
+            Debug.Log("Audio Heavy Attack Player");
         }
         
         //Magic
@@ -206,6 +211,7 @@ public class PlayerController : MonoBehaviour
             clone.GetComponent<Rigidbody2D>().AddForce(transform.right * fuerza);
             GameManager.instance.gameData.Mana -= 2;
             AudioManager.instance.PlaySFX(magic);
+            Debug.Log("Audio Magic Attack Player");
             lm.UpdateManaBar();
         }
         
@@ -217,6 +223,7 @@ public class PlayerController : MonoBehaviour
             GameManager.instance.gameData.HealthPotionsCount -= 1;
             GameManager.instance.gameData.Life = Mathf.Clamp(GameManager.instance.gameData.Life + 10, 0, GameManager.instance.gameData.MaxLife);
             AudioManager.instance.PlaySFX(gemaConsumir);
+            Debug.Log("Audio Consumir Gema Health Player");
             StartCoroutine(CoolDown(2f));
             lm.UpdateLifeBar();
             lm.UpdatehealthPocionesText();
@@ -231,6 +238,7 @@ public class PlayerController : MonoBehaviour
             GameManager.instance.gameData.ManaPotionsCount -= 1;
             GameManager.instance.gameData.Mana = Mathf.Clamp(GameManager.instance.gameData.Mana + 2, 0, GameManager.instance.gameData.MaxMana);
             AudioManager.instance.PlaySFX(gemaConsumir);
+            Debug.Log("Audio Consumir Gema Mana Player");
             StartCoroutine(CoolDown(2f));
             lm.UpdateManaBar();
             lm.UpdateManaPocionesText();
@@ -243,6 +251,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Activar Dash");
             animator.SetTrigger("Dash");
             //AudioManager.instance.PlaySFX(dash);
+            //Debug.Log("Audio Dash Player");
             StartCoroutine(Dash());
         }
         
@@ -310,6 +319,7 @@ public class PlayerController : MonoBehaviour
         if (other.tag == "Victory")
         {
             AudioManager.instance.PlaySFX(victory);
+            Debug.Log("Audio Victory Player");
             lm.ActivePanelVictory();
         }
     }
@@ -319,6 +329,8 @@ public class PlayerController : MonoBehaviour
         if (other.tag == "Escalera")
         {
             isEscalera = false;
+            AudioManager.instance.StopSFX(escalera);
+            Debug.Log("Parar Audio Escalera Player");
             animator.SetBool("Subir", false);
             rb.gravityScale = 1;
             for (int i = 0; i < sueloFalso.Count; i++)
@@ -402,7 +414,8 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("Dead");
             canMove = false;
             rb.linearVelocityX = 0;
-            AudioManager.instance.PlaySFX(death);
+            AudioManager.instance.PlaySFX(deathAudio);
+            Debug.Log("Audio Death Player");
             StartCoroutine(CoolDownDead());
             
         }
@@ -414,6 +427,7 @@ public class PlayerController : MonoBehaviour
             canMove = true;
             animator.SetInteger("Combo", comboCount);
             AudioManager.instance.PlaySFX(hit);
+            Debug.Log("Audio Hit Player");
             StartCoroutine(InmunityTemp(0.5f));
         }
     }

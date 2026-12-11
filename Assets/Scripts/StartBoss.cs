@@ -12,6 +12,7 @@ public class StartBoss : MonoBehaviour
     private GameObject boss;
     [SerializeField]
     private Tilemap sueloFalso;
+    private LevelManager lm;
 
     void Start()
     {
@@ -19,13 +20,14 @@ public class StartBoss : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        lm = GameObject.Find("LevelManager").GetComponent<LevelManager>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.tag == "Player")
         {
-            
+            AudioManager.instance.PlayMusic(lm.bossMusic, true);
             //Cerrar puertas
             Debug.Log("Boss aparecido y suelo desactivado");
             

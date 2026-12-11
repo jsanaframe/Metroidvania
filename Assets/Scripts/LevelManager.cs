@@ -17,6 +17,8 @@ public class LevelManager : MonoBehaviour
     private Transform [] spawnPoint;
     [SerializeField]
     private GameObject gemsPanel, gameOverPanel, victoriaPanel, fondo;
+    [SerializeField]
+    public AudioClip mainMusic, forestMusic, dungeonMusic, bossMusic;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +32,7 @@ public class LevelManager : MonoBehaviour
         
         Transform player =  GameObject.FindWithTag("Player").transform;
 
+        Debug.Log("Antes isFromLoad");
         if (GameManager.instance.isFromLoad == true)
         {
             player.position = GameManager.instance.gameData.SavePosition;
@@ -39,6 +42,37 @@ public class LevelManager : MonoBehaviour
         {
             player.position = spawnPoint[GameManager.instance.doorToGo].position;
             player.rotation = spawnPoint[GameManager.instance.doorToGo].rotation;
+        }
+        Debug.Log("Despues isFromLoad");
+        switch (SceneManager.GetActiveScene().buildIndex)
+        {
+            case 1:
+                AudioManager.instance.PlayMusic(mainMusic);
+                Debug.Log("Dentro SWITCH");
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;
+            case 2:
+                AudioManager.instance.PlayMusic(forestMusic);
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;
+            case 3:
+                AudioManager.instance.PlayMusic(forestMusic);
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;
+            case 4:
+                AudioManager.instance.PlayMusic(dungeonMusic);
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;
+            case 5:
+                AudioManager.instance.PlayMusic(dungeonMusic);
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;
+            /*case 6:
+                AudioManager.instance.PlayMusic(bossMusic);
+                Debug.Log(SceneManager.GetActiveScene().buildIndex);
+                break;*/
+            default:
+                break;
         }
     }
 
@@ -107,7 +141,7 @@ public class LevelManager : MonoBehaviour
 
     public void MainMenuButton()
     {
-        //AudioManager.instance.StopMusic();
+        AudioManager.instance.StopMusic();
         SceneManager.LoadScene(0);
     }
 

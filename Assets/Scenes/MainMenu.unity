@@ -1152,6 +1152,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 563087919}
   m_CullTransparentMesh: 1
+--- !u!1 &594474229
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 594474230}
+  - component: {fileID: 594474231}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &594474230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594474229}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -854.03046, y: -647.6559, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 833938138}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &594474231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594474229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d859cd1a436e1488b85092f130b904, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1 &833938136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1189,11 +1233,18 @@ MonoBehaviour:
     maxJumps: 1
     damage: 10
     currency: 0
-    potionsCount: 3
+    healthPotionsCount: 3
+    manaPotionsCount: 1
     scene: 1
     savePosition: {x: 0, y: 0, z: 0}
+    canDash: 0
+    canGrab: 0
+  scenarioData:
+    doorOpen: 0
+    boss1Defeated: 0
   doorToGo: 0
   saveSlot: 
+  isFromLoad: 0
 --- !u!4 &833938138
 Transform:
   m_ObjectHideFlags: 0
@@ -1206,7 +1257,8 @@ Transform:
   m_LocalPosition: {x: 853.5039, y: 648.2754, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 594474230}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &863966690
@@ -2278,6 +2330,7 @@ MonoBehaviour:
   - {fileID: 438227300}
   - {fileID: 1349210272}
   - {fileID: 2111241514}
+  mainMusic: {fileID: 8300000, guid: a6e8eee1ada269741aef8528c31661c3, type: 3}
 --- !u!4 &1918893469
 Transform:
   m_ObjectHideFlags: 0
