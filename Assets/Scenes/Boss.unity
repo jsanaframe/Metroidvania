@@ -3695,6 +3695,10 @@ PrefabInstance:
       propertyPath: sceneName
       value: Dungeon
       objectReference: {fileID: 0}
+    - target: {fileID: 6052076151164529758, guid: 8a80bf6e8fcc25943ad8ecbe7798aea4, type: 3}
+      propertyPath: doorNumber
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8377668018941432970, guid: 8a80bf6e8fcc25943ad8ecbe7798aea4, type: 3}
       propertyPath: m_Name
       value: Door
