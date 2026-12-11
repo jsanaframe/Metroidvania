@@ -111,6 +111,7 @@ MonoBehaviour:
   healthGema: {fileID: 6860552685275970465, guid: b6c8438a2d29689468dde9015c0d1713, type: 3}
   manaGema: {fileID: 7632160918890491620, guid: d407287e41269c648b3923544f5f2981, type: 3}
   cofreRotoPrefab: {fileID: 6885435142489199234, guid: 7c0d755c34d89624b94ec1fd9e600cf0, type: 3}
+  romper: {fileID: 8300000, guid: ce61ec8a2754523488774c6ddf328c61, type: 3}
 --- !u!61 &2208854675521462551
 BoxCollider2D:
   m_ObjectHideFlags: 0

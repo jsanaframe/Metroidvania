@@ -108,6 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoRecolectableController
   healthGema: 1
   manaGema: 0
+  recoger: {fileID: 8300000, guid: 1dcbad34a0e6239449544c879a26494f, type: 3}
 --- !u!61 &6850333083064131778
 BoxCollider2D:
   m_ObjectHideFlags: 0

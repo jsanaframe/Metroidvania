@@ -2507,3 +2507,4 @@ MonoBehaviour:
   id: Dash
   message: Has conseguido el grab, ahora puedes agararte de las paredes y saltar desde ellas. Salta hacia una pared para agararte y el Space para saltar desde ella.
   particles: {fileID: 526594223027750695}
+  recoger: {fileID: 8300000, guid: 1dcbad34a0e6239449544c879a26494f, type: 3}

@@ -10,11 +10,15 @@ public class RomperCofreController : MonoBehaviour
     [SerializeField]
     private GameObject cofreRotoPrefab;
 
+    [SerializeField]
+    private AudioClip romper;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.tag == "Weapon" || other.gameObject.layer == 9)
         {
             Debug.Log("Arma choca cofre");
+            AudioManager.instance.PlaySFX(romper);
             ElegirOpcionCofre(transform.position);
             GameObject clone = Instantiate(cofreRotoPrefab, transform.position, transform.rotation);
             for (int i = 0; i < clone.transform.childCount; i++)

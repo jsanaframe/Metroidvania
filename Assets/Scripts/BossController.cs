@@ -59,6 +59,9 @@ public class BossController : EnemyController
 
     public static Action OnBossDefeated;
 
+    [SerializeField]
+    private AudioClip jump, chocarRoll, destroySpikes, throwSpikes, hit, deathAudio, roar, roarPiedra;
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -194,6 +197,7 @@ public class BossController : EnemyController
         }
         
         animator.SetBool("Roll", false);
+        AudioManager.instance.PlaySFX(chocarRoll);
         rb.linearVelocity = Vector2.zero;
         collider.size = new Vector2(3.848619f, 2.573281f);
         yield return new WaitForSeconds(2f);
@@ -204,6 +208,7 @@ public class BossController : EnemyController
     IEnumerator Roar()
     {
         animator.SetBool("Roar", true);
+        AudioManager.instance.PlaySFX(roar);
         yield return new WaitForSeconds(0.5f);
         
         //Que tiemble la pantalla
@@ -232,6 +237,7 @@ public class BossController : EnemyController
             rocaClone.GetComponent<ConstantForce2D>().torque = Random.Range(175f, 225f);
             
             timePass += rocaSpawnRate;
+            AudioManager.instance.PlaySFX(roarPiedra);
             yield return new WaitForSeconds(rocaSpawnRate);
         }
     }
@@ -244,6 +250,7 @@ public class BossController : EnemyController
         Debug.Log(finishPosX);
         float t = 0;
         animator.SetBool("Jump", true);
+        AudioManager.instance.PlaySFX(jump);
         yield return new WaitForSeconds(0.7f);
         
         //Parabola
@@ -297,6 +304,7 @@ public class BossController : EnemyController
     IEnumerator SpikeAttack()
     {
         animator.SetBool("Spikes", true);
+        AudioManager.instance.PlaySFX(throwSpikes);
         collider.size = new Vector2(2.78f, 2.573281f);
         collider.offset = new Vector2(-0.33f, 1.27f);
         yield return new WaitForSeconds(3f);
@@ -304,6 +312,7 @@ public class BossController : EnemyController
         collider.size = new Vector2(3.848619f, 2.573281f);
         collider.offset = new Vector2(-0.19f, 1.27f);
         yield return new WaitForSeconds(0.83f);
+        AudioManager.instance.PlaySFX(destroySpikes);
         ChangeState(BossStates.Waiting);
     }
 
@@ -378,6 +387,7 @@ public class BossController : EnemyController
         Debug.Log(death);
         if (death == true)
         {
+            AudioManager.instance.PlaySFX(deathAudio);
             Debug.Log("Se ha muerto el Boss");
             //rb.linearVelocity = Vector2.zero;
             ChangeState(BossStates.Death);
@@ -390,6 +400,7 @@ public class BossController : EnemyController
 
     IEnumerator Hit()
     {
+        AudioManager.instance.PlaySFX(hit);
         hitSprite.SetActive(true);
         yield return new WaitForSeconds(0.2f);
         hitSprite.SetActive(false);

@@ -16,6 +16,9 @@ public class SaveStone : MonoBehaviour
     [SerializeField]
     private float animSpeed;
 
+    [SerializeField]
+    private AudioClip guardar;
+
 
     private void Start()
     {
@@ -30,6 +33,7 @@ public class SaveStone : MonoBehaviour
             {
                 //GUARDAMOS
                 Debug.Log("Guardado");
+                AudioManager.instance.PlaySFX(guardar);
                 GameManager.instance.gameData.Scene = SceneManager.GetActiveScene().buildIndex;
                 GameManager.instance.gameData.SavePosition = transform.position;
                 //curar, recargar pociones etc...

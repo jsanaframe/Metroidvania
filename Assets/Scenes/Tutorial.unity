@@ -22346,7 +22346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameData:
-    life: 2
+    life: 100
     maxLife: 100
     mana: 50
     maxMana: 50

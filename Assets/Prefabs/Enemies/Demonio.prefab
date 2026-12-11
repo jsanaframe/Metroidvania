@@ -257,6 +257,9 @@ MonoBehaviour:
   attackRate: 5
   damage: 2
   life: 5
+  attack: {fileID: 8300000, guid: 225c0365a694fc849995574b7e4bb277, type: 3}
+  hit: {fileID: 8300000, guid: 2b14816dfdbe64148ad6e873a45b8eda, type: 3}
+  deathAudio: {fileID: 8300000, guid: d087d00e20cfab3499b538f0b11ad37e, type: 3}
   fuegoPrefab: {fileID: 8437055814013899552, guid: d479891e9666be54abea13bb9e5df25f, type: 3}
   fuegoSpawnPoint: {fileID: 4240446870807734293}
 --- !u!1001 &1582381485380353020

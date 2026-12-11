@@ -10,51 +10,65 @@ public class AudioManager : MonoBehaviour
     private AudioSource [] sfxSource;
     /*Sonidos:
         Player: 
-            Ataque
-            Ataque Pesado
-            Jump
-            Magic
-            Hit
-            Die
+            Ataque SI
+            Ataque Pesado SI
+            Jump SI
+            Magic SI
+            Dash
+            Hit SI
+            Die SI
             
         Sapo:
-            Ataque
-            Hit
-            Die
+            Ataque SI (TEMP)
+            Hit SI
+            Die SI
             
         Duende:
-            Ataque
-            Hit
-            Die
+            Ataque SI (TEMP)
+            Hit SI
+            Die SI
             
         Escarabajo: 
-            Ataque
-            Hit
-            Die
+            Ataque SI (TEMP)
+            Hit SI
+            Die SI
+            
+        Demonio: 
+            Ataque SI
+            Hit SI
+            Die SI
+        
+        Calavera: 
+            Ataque SI
+            Hit SI
+            Die SI
             
         Boss:
             Jump:
-                Salta
+                Salta SI
                 Cae
             Spikes:
-                Lanzarlas
-                Destruirlas
+                Lanzarlas SI
+                Destruirlas SI
             Roll:
                 Rodar
-                Chocar
+                Chocar SI
             Roar:
-                Roar
-                
+                Roar SI
+                Piedra Caer SI
             
-            Hit
-            Die
+            Hit SI
+            Die SI
         
         Scenario: 
-            Romper Cofre
+            Romper Cofre SI
             Romper Puente
             Cruzar Puerta (Portal)
-            Activar Palanca
+            Activar Palanca SI
             Abrir Puerta (Palanca)
+            Coger Gema SI
+            Activar Gema SI
+            Escaleras SI
             
             
      */

@@ -154,3 +154,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoRecolectableController
   healthGema: 0
   manaGema: 1
+  recoger: {fileID: 8300000, guid: 1dcbad34a0e6239449544c879a26494f, type: 3}

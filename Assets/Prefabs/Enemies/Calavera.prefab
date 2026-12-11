@@ -293,6 +293,9 @@ MonoBehaviour:
   attackRate: 1
   damage: 10
   life: 3
+  attack: {fileID: 8300000, guid: 3491092554564fa4fb6558b08d82400d, type: 3}
+  hit: {fileID: 8300000, guid: 2b14816dfdbe64148ad6e873a45b8eda, type: 3}
+  deathAudio: {fileID: 8300000, guid: 3491092554564fa4fb6558b08d82400d, type: 3}
 --- !u!1001 &7765663588875937733
 PrefabInstance:
   m_ObjectHideFlags: 0

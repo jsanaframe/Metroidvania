@@ -26300,6 +26300,7 @@ MonoBehaviour:
   particles: {fileID: 107407420}
   brilloPiedra: {fileID: 1157424073}
   animSpeed: 1
+  guardar: {fileID: 8300000, guid: d78d1ebc8029ce94ebc8a2c52222c543, type: 3}
 --- !u!61 &1097192095
 BoxCollider2D:
   m_ObjectHideFlags: 0

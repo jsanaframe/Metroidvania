@@ -156,6 +156,7 @@ MonoBehaviour:
   id: Dash
   message: Has conseguido el dash, ahora puedes hacer un dash. Para hacerlo presiona la tecla F.
   particles: {fileID: 7210350570727343491}
+  recoger: {fileID: 8300000, guid: 1dcbad34a0e6239449544c879a26494f, type: 3}
 --- !u!1 &8530048810066171376
 GameObject:
   m_ObjectHideFlags: 0

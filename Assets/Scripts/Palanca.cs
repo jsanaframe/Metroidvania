@@ -7,6 +7,9 @@ public class Palanca : MonoBehaviour
     //private int id;
     [SerializeField]
     private Animator anim;
+
+    [SerializeField]
+    private AudioClip activarPalanca;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -43,6 +46,7 @@ public class Palanca : MonoBehaviour
 
     void OpenDoor()
     {
+        AudioManager.instance.PlaySFX(activarPalanca);
         Debug.Log("Palanca");
         anim.SetTrigger("Activate");
         GameObject.Find("Puerta").gameObject.GetComponent<Animator>().SetBool("Open", true);

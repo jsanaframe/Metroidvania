@@ -22,7 +22,9 @@ public class EnemyController : MonoBehaviour
     protected Animator animator;
 
     protected bool death = false;
-    
+
+    [SerializeField]
+    private AudioClip attack, hit, deathAudio;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
@@ -84,6 +86,7 @@ public class EnemyController : MonoBehaviour
 
     protected void Attack()
     {
+        AudioManager.instance.PlaySFX(attack);
         animator.SetTrigger("Attack");
     }
     
@@ -112,6 +115,7 @@ public class EnemyController : MonoBehaviour
         life -= _damage;
         if (life <= 0)
         {
+            AudioManager.instance.PlaySFX(deathAudio);
             animator.SetTrigger("Dead");
             following = false;
             death = true;
@@ -121,6 +125,7 @@ public class EnemyController : MonoBehaviour
         }
         else if (life > 0)
         {
+            AudioManager.instance.PlaySFX(hit);
             animator.SetTrigger("Hit");
         }
     }

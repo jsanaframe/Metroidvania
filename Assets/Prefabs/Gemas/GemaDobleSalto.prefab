@@ -2507,3 +2507,4 @@ MonoBehaviour:
   id: DobleJump
   message: Has conseguido el doble salto, ahora puedes saltar en el aire. Presiona otra vez el Space.
   particles: {fileID: 239817246268124941}
+  recoger: {fileID: 8300000, guid: 1dcbad34a0e6239449544c879a26494f, type: 3}
