@@ -361,6 +361,7 @@ MonoBehaviour:
   escalera: {fileID: 8300000, guid: 2f090d3ff953d154ea23d24eb3d44048, type: 3}
   gemaConsumir: {fileID: 8300000, guid: e4b3e32a68be3c846a0902b80b3c0733, type: 3}
   victory: {fileID: 8300000, guid: 9e98d1ac054a0de4b8376ca5bf46591f, type: 3}
+  dash: {fileID: 8300000, guid: 04cad1c7ff1a6384c93fc8c3c115d799, type: 3}
 --- !u!1 &6587756087737592219
 GameObject:
   m_ObjectHideFlags: 0

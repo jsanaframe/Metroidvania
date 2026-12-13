@@ -60,7 +60,7 @@ public class BossController : EnemyController
     public static Action OnBossDefeated;
 
     [SerializeField]
-    private AudioClip jump, chocarRoll, destroySpikes, throwSpikes, hit, deathAudio, roar, roarPiedra;
+    private AudioClip jump, chocarRoll, destroySpikes, throwSpikes, hit, deathAudio, roar, roarPiedra, landing, abrirPuerta, roll;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -185,6 +185,8 @@ public class BossController : EnemyController
     IEnumerator Roll()
     {
         atacking = true;
+        AudioManager.instance.PlaySFX(roll);
+        Debug.Log("Audio Roll Boss");
         animator.SetBool("Roll", true);
         collider.size = new Vector2(0.83f, 2.573281f);
         yield return new WaitForSeconds(1.292f);
@@ -263,7 +265,7 @@ public class BossController : EnemyController
             transform.position = new Vector3(x, y, transform.position.z);
             yield return null;
         }
-        
+        AudioManager.instance.PlaySFX(landing);
         /*//Subida
         while (t < 1)
         {
@@ -285,6 +287,7 @@ public class BossController : EnemyController
         }*/
         
         animator.SetBool("Jump", false);
+        
         yield return new WaitForSeconds(0.58f);
         lanzasBoss1.SetTrigger("Activate");
         yield return new WaitForSeconds(tiempoEntreLanzas);
@@ -390,6 +393,7 @@ public class BossController : EnemyController
             AudioManager.instance.PlaySFX(deathAudio);
             Debug.Log("Se ha muerto el Boss");
             //rb.linearVelocity = Vector2.zero;
+            AudioManager.instance.PlaySFX(abrirPuerta);
             ChangeState(BossStates.Death);
         }
         else

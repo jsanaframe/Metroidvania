@@ -14,6 +14,9 @@ public class StartBoss : MonoBehaviour
     private Tilemap sueloFalso;
     private LevelManager lm;
 
+    [SerializeField]
+    private AudioClip romperPuente;
+
     void Start()
     {
         if (GameManager.instance.scenarioData.Boss1Defeated == true)
@@ -31,6 +34,7 @@ public class StartBoss : MonoBehaviour
             //Cerrar puertas
             Debug.Log("Boss aparecido y suelo desactivado");
             
+            AudioManager.instance.PlaySFX(romperPuente);
             sueloFalso.GetComponent<TilemapRenderer>().enabled = false;
             sueloFalso.GetComponent<TilemapCollider2D>().enabled = false;
             

@@ -21768,7 +21768,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8938144702195249814, guid: f8445b75955c10242a36e887f9cf9257, type: 3}
       propertyPath: message
-      value: Ataca al cofre para romperlo y es posible que salte una gema.
+      value: Ataca al cofre para romperlo y es posible que salte una gema. \nW = En una piedra de guardado para guardar.
       objectReference: {fileID: 0}
     - target: {fileID: 8938144702195249814, guid: f8445b75955c10242a36e887f9cf9257, type: 3}
       propertyPath: tutorialPanel

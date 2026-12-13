@@ -3995,12 +3995,12 @@ MonoBehaviour:
     maxLife: 100
     mana: 50
     maxMana: 50
-    maxJumps: 2
-    damage: 5
+    maxJumps: 1
+    damage: 10
     currency: 0
     healthPotionsCount: 3
     manaPotionsCount: 1
-    scene: 1
+    scene: 5
     savePosition: {x: 0, y: 0, z: 0}
     canDash: 0
     canGrab: 0
@@ -27380,6 +27380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartBoss
   boss: {fileID: 1117536704}
   sueloFalso: {fileID: 21236}
+  romperPuente: {fileID: 0}
 --- !u!1001 &1781628128637060518
 PrefabInstance:
   m_ObjectHideFlags: 0

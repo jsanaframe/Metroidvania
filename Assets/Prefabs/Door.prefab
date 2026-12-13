@@ -154,3 +154,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
   sceneName: 
   doorNumber: 0
+  cruzarPortal: {fileID: 8300000, guid: eb5a32042b7a4e549aadd4f9d143c0e4, type: 3}

@@ -16,7 +16,7 @@ public class AudioManager : MonoBehaviour
             Ataque Pesado SI
             Jump SI
             Magic SI
-            Dash
+            Dash SI
             Hit SI
             Die SI
             
@@ -48,12 +48,12 @@ public class AudioManager : MonoBehaviour
         Boss:
             Jump:
                 Salta SI
-                Cae
+                Cae SI
             Spikes:
                 Lanzarlas SI
                 Destruirlas SI
             Roll:
-                Rodar
+                Rodar SI
                 Chocar SI
             Roar:
                 Roar SI
@@ -64,10 +64,10 @@ public class AudioManager : MonoBehaviour
         
         Scenario: 
             Romper Cofre SI
-            Romper Puente
-            Cruzar Puerta (Portal)
+            Romper Puente SI
+            Cruzar Puerta (Portal) SI
             Activar Palanca SI
-            Abrir Puerta (Palanca)
+            Abrir Puerta (Palanca) Si
             Coger Gema SI
             Activar Gema SI
             Escaleras SI

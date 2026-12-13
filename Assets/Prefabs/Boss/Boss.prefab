@@ -94,6 +94,9 @@ MonoBehaviour:
   deathAudio: {fileID: 8300000, guid: cfb0435e6ac2cd548987433d15865729, type: 3}
   roar: {fileID: 8300000, guid: c54f5602f31dbf24d8922cae9601b7c2, type: 3}
   roarPiedra: {fileID: 8300000, guid: d0f8d567505f1db41b7f10025680fd74, type: 3}
+  landing: {fileID: 8300000, guid: d9fe0988094ea41419b77857703a977f, type: 3}
+  abrirPuerta: {fileID: 8300000, guid: bbceaa36d523b3a4b8d530cd5c63108d, type: 3}
+  roll: {fileID: 8300000, guid: 2a93f7cc251cb044c8f7e71badb733bd, type: 3}
 --- !u!70 &4936088477230907282
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

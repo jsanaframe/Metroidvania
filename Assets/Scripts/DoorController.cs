@@ -7,6 +7,9 @@ public class DoorController : MonoBehaviour
     private string sceneName;
     [SerializeField]
     private int doorNumber;
+
+    [SerializeField]
+    private AudioClip cruzarPortal;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,6 +27,7 @@ public class DoorController : MonoBehaviour
     {
         if (other.tag == "Player")
         {
+            AudioManager.instance.PlaySFX(cruzarPortal);
             GameManager.instance.doorToGo = doorNumber;
             SceneManager.LoadScene(sceneName);
         }

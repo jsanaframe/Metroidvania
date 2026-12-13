@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
     private IEnumerator coroutineTiempoPared; //Es la variable que se asignara la courutina CountDownPared
 
     [SerializeField]
-    private AudioClip walk, attack, heavyAttack, jump, deathAudio, hit, magic, escalera, gemaConsumir, victory;
+    private AudioClip walk, attack, heavyAttack, jump, deathAudio, hit, magic, escalera, gemaConsumir, victory, dash;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -250,8 +250,8 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("Activar Dash");
             animator.SetTrigger("Dash");
-            //AudioManager.instance.PlaySFX(dash);
-            //Debug.Log("Audio Dash Player");
+            AudioManager.instance.PlaySFX(dash);
+            Debug.Log("Audio Dash Player");
             StartCoroutine(Dash());
         }
         
